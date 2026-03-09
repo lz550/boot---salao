@@ -1,0 +1,16 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Agendamento {
+  id        String   @id @default(uuid())
+  nome      String
+  servico   String
+  data      DateTime
+  criadoEm  DateTime @default(now())
+  status    String   @default("agendado")
+}
